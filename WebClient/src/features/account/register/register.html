@@ -1,0 +1,52 @@
+<div [style.border]="'2px solid #CCCCCC'" class="flex items-center justify-center bg-base-100 rounded-lg shadow-lg h-[70vh] w-[90%] ml-[5%] mt-[5vh]">
+    <div style="background-image: url('public/sign-up-cover.jpg');background-size: cover;"  
+            class="w-4/7 h-full flex items-center justify-center" [style.border-right]="'2px solid #CCCCCC'">
+        <div class="w-full h-[60%] flex items-center justify-center">
+        </div>
+    </div>
+    <div class="card w-3/7 h-full m-auto flex flex-col justify-center items-center p-6 font-family-montserrat">
+        @if(isRegisterMode()){
+            <div class="card-title justify-center text-3xl text-primary w-full">{{ 'app.CREATE_NEW_ACCOUNT' | translate }}</div>
+        }
+        @else {
+            <div class="card-title justify-center text-3xl text-primary w-full">{{ 'app.LOGIN_TO_YOUR_ACCOUNT' | translate }}</div>
+        }
+        <div class="card-body w-full max-h-fit">
+            
+            @if(isRegisterMode()){
+                <form #registerForm="ngForm" class="flex flex-col gap-4 w-full" (ngSubmit)="register()">
+                    <app-image-upload (uploadFile)="onFileUploaded($event)" (loading)="loading()"></app-image-upload>
+                    <input type="text" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" name="username" [(ngModel)]="creds.username" placeholder="Username">
+                    <input type="text" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" name="email" [(ngModel)]="creds.email" placeholder="Email">
+                    <input type="password" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" name="password" [(ngModel)]="creds.password" placeholder="Password">
+                    <button
+                        type="button"
+                        class="text-sm text-primary-600 hover:underline self-start"
+                        (click)="isRegisterMode.set(false)">
+                        {{ 'app.ALREADY_HAVE_ACCOUNT' | translate }}
+                    </button>
+                    <div class="flex items-center justify-end">
+                        <button type="button" (click)="cancel()" class="btn">{{ 'app.CANCEL' | translate }}</button>
+                        <button class="btn btn-primary mx-3" type="submit">{{ 'app.REGISTER' | translate }}</button>
+                    </div>
+                </form>
+            }
+            @else {
+                <form #loginForm="ngForm" class="flex flex-col gap-4 w-full" (ngSubmit)="login()">
+                    <input type="text" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" name="email" [(ngModel)]="loginCreds.email" placeholder="Email">
+                    <input type="password" class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" name="password" [(ngModel)]="loginCreds.password" placeholder="Password">
+                    <button
+                        type="button"
+                        class="text-sm text-primary-600 hover:underline self-start"
+                        (click)="isRegisterMode.set(true)">
+                        {{ 'app.DONT_HAVE_ACCOUNT' | translate }}
+                    </button>
+                    <div class="flex items-center justify-end">
+                        <button class="btn btn-primary mx-3" type="submit">{{ 'app.LOGIN' | translate }}</button>
+                    </div>
+                </form>
+            }
+
+        </div>
+    </div>
+</div>

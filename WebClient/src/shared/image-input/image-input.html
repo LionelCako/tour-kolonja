@@ -1,0 +1,27 @@
+<label class="floating-label text-left w-full">
+  <span>{{ label() }}</span>
+
+  <!-- File input for image -->
+  <input 
+    type="file"
+    accept="image/*"
+    class="file-input w-full"
+    (change)="onFileSelected($event)"
+    [class.input-error]="control.invalid && control.touched"
+    [class.input-success]="control.valid && control.touched"
+  />
+
+  <!-- Preview -->
+  @if (previewUrl) {
+    <div class="mt-2 w-full flex justify-center items-center">
+      <img [src]="previewUrl" alt="Preview" class="max-h-40 rounded-lg border" />
+    </div>
+  }
+
+  <!-- Validation -->
+  @if (control.hasError('required') && control.touched) {
+    <div class="validation-hint text-error text-xs">
+      {{ label() }} is required!
+    </div>
+  }
+</label>

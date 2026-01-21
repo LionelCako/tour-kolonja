@@ -1,0 +1,180 @@
+<header class="top-0 z-50 shadow-lg fixed w-full">
+
+  <div class="w-full bg-blue-700 text-white text-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-3">
+      <div class="flex gap-6">
+        <span>📍 Address</span>
+        <span>✉️ example@email.com</span>
+      </div>
+
+      <div class="flex gap-6 items-center">
+        <a routerLink="/about" routerLinkActive="underline text-white" class="cursor-pointer">
+          {{ 'app.ABOUT_US' | translate }}
+        </a>
+        <a href="#" class="cursor-pointer"><fa-icon [icon]="faFacebook" class="w-5 h-5 text-white"></fa-icon></a>
+        <a href="#" class="cursor-pointer"><fa-icon [icon]="faInstagram" class="w-5 h-5 text-white"></fa-icon></a>
+        <ng-icon name="customAl" size="1.5em"></ng-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full bg-white">
+    <div class="max-w-7xl mx-auto flex items-center px-6 py-4 gap-6 text-lg">
+
+      <div class="flex items-center gap-3">
+        <a class="flex items-center gap-3" routerLink="/">
+          <span class="text-2xl">🌍</span>
+          <h3 class="text-xl font-bold text-gray-800">Will do this later</h3>
+        </a>
+        @if(busyService.busyRequestCount() > 0){
+          <span class="loading loading-spinner text-accent"></span>
+        }
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex gap-6 ml-auto text-gray-700 font-medium">
+
+        <a routerLink="/" routerLinkActive="text-blue-600 font-semibold" [routerLinkActiveOptions]="{exact: true}"
+           class="hover:text-blue-600 cursor-pointer px-2">{{ 'app.HOME' | translate }}</a>
+
+        <a routerLink="/transport" routerLinkActive="text-blue-600 font-semibold"
+           class="hover:text-blue-600 cursor-pointer px-2">{{ 'app.TRANSPORT' | translate }}</a>
+
+        <div class="relative group px-2" routerLinkActive="text-blue-600">
+          <button class="flex items-center gap-1 hover:text-blue-600 cursor-pointer">
+            {{ 'app.GENERAL' | translate }} ▼
+          </button>
+          <ul class="absolute left-0 top-full mt-0 w-40 bg-white border shadow rounded p-2 text-gray-700
+                     opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                     hover:opacity-100 hover:visible transition-opacity duration-200 z-50">
+            @for (item of contentService.contents(); track item.id) {
+              <li class="hover:bg-gray-100 rounded">
+                <a [routerLink]="['/content', item.id]"
+                  routerLinkActive="text-blue-600 font-semibold"
+                  class="block w-full px-3 py-1 cursor-pointer">
+                  {{ item.hRef }}
+                </a>
+              </li>
+            }
+            @if(isAdmin()){
+              <li class="hover:bg-gray-100 rounded">
+                <a [routerLink]="['/content/' + 0]"
+                  routerLinkActive="text-blue-600 font-semibold"
+                  class="block w-full px-3 py-1 cursor-pointer">
+                  + Add New Content
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="relative group px-2" routerLinkActive="text-blue-600">
+          <button class="flex items-center gap-1 hover:text-blue-600 cursor-pointer">
+            {{ 'app.TOURISM' | translate }} ▼
+          </button>
+          <ul class="absolute left-0 top-full mt-0 w-48 bg-white border shadow rounded p-2 text-gray-700
+                     opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                     hover:opacity-100 hover:visible transition-opacity duration-200 z-50">
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/activities" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.ACTIVITIES' | translate }}
+              </a>
+            </li>
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/companies/1" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.BARS' | translate }} & {{ 'app.RESTAURANTS' | translate }}
+              </a>
+            </li>
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/companies/2" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.PLACES_TO_STAY' | translate }}
+              </a>
+            </li>
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/tourmaker" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.TOUR_MAKER' | translate }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="relative group px-2" routerLinkActive="text-blue-600">
+          <button class="flex items-center gap-1 hover:text-blue-600 cursor-pointer">
+            {{ 'app.EVENTS' | translate }} ▼
+          </button>
+          <ul class="absolute left-0 top-full mt-0 w-40 bg-white border shadow rounded p-2 text-gray-700
+                     opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                     hover:opacity-100 hover:visible transition-opacity duration-200 z-50">
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/news" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.NEWS' | translate }}
+              </a>
+            </li>
+            <li class="hover:bg-gray-100 rounded">
+              <a routerLink="/events" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                {{ 'app.EVENTS' | translate }}
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="relative group px-2" routerLinkActive="text-blue-600">
+          @if(accountService.currentUser(); as user) {
+            <button class="flex items-center gap-2 hover:text-blue-600 cursor-pointer">
+              <img [src]="user?.imageUrl || 'user-png.webp'" alt="user-avatar" class="w-8 h-8 rounded-full" />
+              {{ user.username }} ▼
+            </button>
+            <ul class="absolute left-0 top-full mt-0 w-40 bg-white border shadow rounded p-2 text-gray-700
+                       opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                       hover:opacity-100 hover:visible transition-opacity duration-200 z-50">
+              <li class="hover:bg-gray-100 rounded">
+                <a routerLink="/myprofile" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                  {{ 'app.MY_PROFILE' | translate }}
+                </a>
+              </li>
+              <li class="hover:bg-gray-100 rounded">
+                <a (click)="logout()" class="block w-full px-3 py-1 cursor-pointer">
+                  {{ 'app.LOGOUT' | translate }}
+                </a>
+              </li>
+            </ul>
+          }
+          @else {
+            <button class="flex items-center gap-2 hover:text-blue-600 cursor-pointer">
+              👤 {{ 'app.MY_ACCOUNT' | translate }} ▼
+            </button>
+            <ul class="absolute left-0 top-full mt-0 w-40 bg-white border shadow rounded p-2 text-gray-700
+                       opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                       hover:opacity-100 hover:visible transition-opacity duration-200 z-50">
+              <li class="hover:bg-gray-100 rounded">
+                <a routerLink="/login" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                  {{ 'app.LOGIN' | translate }}
+                </a>
+              </li>
+              <li class="hover:bg-gray-100 rounded">
+                <a routerLink="/register" routerLinkActive="text-blue-600 font-semibold" class="block w-full px-3 py-1 cursor-pointer">
+                  {{ 'app.REGISTER' | translate }}
+                </a>
+              </li>
+            </ul>
+          }
+        </div>
+        <div class="relative group px-2"> 
+          <button class="flex items-center gap-2 hover:text-blue-600 cursor-pointer"> 
+            <span><ng-icon [name]="selectedFlag()" size="1.5em"></ng-icon></span> 
+          </button> 
+          <ul class="absolute left-0 top-full mt-1 w-40 bg-white border shadow rounded p-2
+                     text-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                     hover:opacity-100 hover:visible transition-opacity duration-200 z-50"> 
+            @for (lang of languages; track $index) 
+            { 
+              <li (click)="handleSelectLang(lang.code)" class="hover:bg-gray-100 rounded cursor-pointer flex items-center gap-2 px-3 py-1"> 
+                <span><ng-icon [name]="lang.flag" size="1.5em"></ng-icon></span> 
+                <span>{{ lang.label }}</span> 
+              </li> 
+            } 
+            </ul> 
+          </div>
+      </nav>
+    </div>
+  </div>
+</header>

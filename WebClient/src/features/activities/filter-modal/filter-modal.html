@@ -1,0 +1,69 @@
+
+<dialog #filter class="modal">
+  <div class="modal-box max-w-lg">
+
+    <h3 class="text-lg font-bold">Select Filters</h3>
+    <div class="flex justify-evenly w-full items-center mt-6">
+        <div class="flex flex-col w-full gap-6">
+            <label class="flex justify-between items-center">
+                <span class="font-semibold">{{ 'app.PRICE' | translate }}</span>
+                <div class="flex gap-3">
+                    <input type="number" [min]="0" placeholder="Min"
+                        class="input w-20"
+                        [(ngModel)]="params.minPrice"
+                    >
+                    <input type="number" [min]="0" placeholder="Max"
+                        class="input w-20"
+                        [(ngModel)]="params.maxPrice"
+                    >
+                </div>
+            </label>
+            <label class="flex justify-between items-center">
+                <span class="font-semibold">{{ 'app.DURATION' | translate }}</span>
+                <div class="flex gap-3">
+                    <input type="number" [min]="0" placeholder="Min"
+                        class="input w-20"
+                        [(ngModel)]="params.minDuration"
+                    >
+                    <input type="number" [min]="0" placeholder="Max"
+                        class="input w-20"
+                        [(ngModel)]="params.maxDuration"
+                    >
+                </div>
+            </label>
+            <label class="flex justify-between items-center">
+                <span class="font-semibold">{{ 'app.ORDERED_BY' | translate }}</span>
+                <div class="flex gap-3">
+                    <select class="select select-neutral w-40" [(ngModel)]="params.orderBy">
+                        <option disabled selected>{{ 'app.ORDERED_BY' | translate }}</option>
+                        <option value="Title">{{ 'app.TITLE' | translate }}</option>
+                        <option value="Price">{{ 'app.PRICE' | translate }}</option>
+                        <option value="DurationInHours">{{ 'app.DURATION' | translate }}</option>
+                        <option value="UpdatedAt">{{ 'app.POSTED_ON' | translate }}</option>
+                    </select>
+                </div>
+            </label>
+            <label class="flex justify-between items-center">
+                <span class="font-semibold">{{ 'app.SORT_DIRECTION' | translate }}</span>
+                <div class="flex gap-3">
+                    <select class="select select-neutral w-40" [(ngModel)]="params.sortDirection">
+                        <option disabled selected>{{ 'app.SORT_DIRECTION' | translate }}</option>
+                        <option value="ASC">{{ 'app.ASCENDING' | translate }}</option>
+                        <option value="DESC">{{ 'app.DESCENDING' | translate }}</option>
+                    </select>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div class="modal-action">
+      <form method="dialog">
+        <button (click)="submit()" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button (click)="close()"></button>
+  </form>
+</dialog>

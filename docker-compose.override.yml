@@ -1,0 +1,126 @@
+services:
+
+  contentmaindb:
+    container_name: contentmain_db
+    restart: always
+    environment:
+      - POSTGRES_USER=kolonjaSA
+      - POSTGRES_PASSWORD=K0lonja15Th3B3st!
+      - POSTGRES_DB=kolonja_content
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_content:/var/lib/postgresql/data
+
+  transportationmaindb:
+    container_name: transportationmain_db
+    restart: always
+    environment:
+      - POSTGRES_USER=kolonjaTransSA
+      - POSTGRES_PASSWORD=K0lonj4Tr4nsp0rt4ti0n!
+      - POSTGRES_DB=kolonja_transportation
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_transportation:/var/lib/postgresql/data
+
+  sqldb:
+    container_name: sqldb
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=K0l0nja4dm1n!
+    ports:
+      - "1434:1433"
+    volumes:
+      - sql_mssql_data:/var/opt/mssql
+
+  content.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ConnectionStrings__ContentDatabase=Host=contentmain_db;Database=kolonja_content;Username=kolonjaSA;Password=K0lonja15Th3B3st!
+    ports:
+      - "6000:8080"
+      - "6050:8081"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+    depends_on:
+      - "contentmaindb"
+
+  transportation.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8082
+      - ASPNETCORE_HTTPS_PORTS=8083
+      - ConnectionStrings__TransportationConnection=Host=transportationmain_db;Database=kolonja_transportation;Username=kolonjaTransSA;Password=K0lonj4Tr4nsp0rt4ti0n!
+    ports:
+      - "6001:8082"
+      - "6051:8083"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+    depends_on:
+      - "transportationmaindb"
+
+  authentication.api:
+    container_name: authentication_api
+    build:
+      context: .
+      dockerfile: Services/Authentication/Authentication.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8084
+      - ASPNETCORE_HTTPS_PORTS=8085
+      - ConnectionStrings__AuthDatabase=Server=sqldb;Database=AuthDb;User Id=sa;Password=K0l0nja4dm1n!;Encrypt=False;TrustServerCertificate=True
+    ports:
+      - "6002:8084"
+      - "6052:8085"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+    depends_on:
+      - "sqldb"
+      
+  activity.api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8086
+      - ASPNETCORE_HTTPS_PORTS=8087
+      - ConnectionStrings__ActivityDatabase=Server=sqldb;Database=ActivityDb;User Id=sa;Password=K0l0nja4dm1n!;Encrypt=False;TrustServerCertificate=True
+    ports:
+      - "6003:8086"
+      - "6053:8087"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+    depends_on:
+      - "sqldb"
+
+  libretranslate:
+    container_name: libretranslate
+    image: libretranslate/libretranslate:latest
+    restart: unless-stopped
+    ports:
+      - "6101:5000"
+    environment:
+      LT_LOAD_ONLY: en,fr,de,it,sq,es
+      LT_CORS_ALLOWED_ORIGINS: "*"
+    command: ["--host", "0.0.0.0", "--port", "5000"]
+    volumes:
+      - libretranslate-data:/app/data
+
+volumes:
+  postgres_content:
+  postgres_transportation:  
+  sql_mssql_data:
+  libretranslate-data:

@@ -1,0 +1,125 @@
+@if (paginatedActivities(); as paginatedResult) {
+    <div class="flex flex-col w-full font-family-montserrat bg-blue-100">
+        @if (paginatedResult.items; as activities) {
+            @for(mainActivity of activities; track $index){
+                @if($index < 2)
+                {
+                    @if($index%2 == 0)
+                    {
+                        <div class="w-full flex justify-evenly my-7">
+                            <div class="w-96 h-80">
+                                <img class="w-full h-full rounded-2xl" [src]="'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp'" alt="photo">
+                            </div>
+                            <div class="w-[50%] pt-6">
+                                <div class="flex flex-col">
+                                    <h3 class="text-4xl">{{mainActivity.title}}</h3>
+                                    <span class="my-5">{{ mainActivity.description | slice:0:200 }}{{ mainActivity.description.length > 200 ? '...' : '' }}</span>
+                                    <div class="flex">
+                                        {{mainActivity.avgRating}}
+                                        <div class="rating">  
+                                            <p name="rating-2" class="mask mask-star-2 bg-orange-400 opacity-100"></p>
+                                        </div>
+                                        ({{mainActivity.ratedBy}})
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class="w-full flex justify-evenly my-7">
+                            <div class="w-[50%] pt-6">
+                                <div class="flex flex-col text-right">
+                                    <h3 class="text-4xl w-full">{{mainActivity.title}}</h3>
+                                    <span class="my-5 w-full">{{ mainActivity.description | slice:0:200 }}{{ mainActivity.description.length > 200 ? '...' : '' }}</span>
+                                    <div class="w-full flex flex-row-reverse">
+                                        {{mainActivity.avgRating}}
+                                        <div class="rating">  
+                                            <p name="rating-2" class="mask mask-star-2 bg-orange-400 opacity-100"></p>
+                                        </div>
+                                        ({{mainActivity.ratedBy}})
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-96 h-80">
+                                <img class="w-full h-full rounded-2xl" [src]="'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp'" alt="photo">
+                            </div>
+                        </div>
+                    }
+                }
+            }
+            <div class="flex flex-col bg-white px-[10%] pb-9">
+                <div class="flex justify-between items-center bg-white p-3">
+                    <div class="flex gap-3">
+                        <button (click)="openModal()" class="btn btn-primary">Filters</button>
+                        <button (click)="resetFilters()" class="btn btn-neutral">Reset Filters</button>
+                        <div class="min-h-full flex items-center mx-3 border-2 border-blue-100 
+                                    border-solid text-blue-900 font-semibold rounded-xl px-3">
+                            {{displayMessage}}
+                        </div>
+                    </div>
+                    @if (paginatedResult.pageSize; as pageSize){
+                        <app-paginator
+                            [pageSize]="paginatedResult.pageSize"
+                            [pageNumber]="paginatedResult.page"
+                            [totalCount]="paginatedResult.totalCount"
+                            [totalPages]="paginatedResult.totalPages"
+                            (pageChange)="onPageChange($event)">
+
+                        </app-paginator>
+                    }
+                </div>
+                <div class="flex justify-center w-full">
+                    <div class="flex flex-wrap w-full">
+                        @for (activity of activities; track $index) {
+                        <a [routerLink]="['/activities', activity.id]" class="card group bg-base-100 w-[23%] mx-[1%] mt-6 shadow-sm relative overflow-hidden cursor-pointer">
+                            <figure class="w-full group-hover:opacity-35 transition-opacity duration-400">
+                                <img class="w-full"
+                                    src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+                                    alt="Shoes" />
+                            </figure>
+                            <div class="card-body w-full group-hover:opacity-35 transition-opacity duration-400">
+                                <h2 class="card-title w-full">{{activity.title}}</h2>
+                                <div class="flex w-full justify-between">
+                                    <p class="font-semibold text-md">{{ 'app.DURATION' | translate }} : {{activity.durationInHours}} {{ 'app.HOURS' | translate }}</p>
+                                    <div class="flex">
+                                        {{activity.avgRating}}/5 
+                                        <div class="rating w-4 h-4 items-center pt-1">  
+                                            <p name="rating-2" class="w-full h-full mask mask-star-2 bg-orange-400 opacity-100"></p>
+                                        </div>
+                                         ({{activity.ratedBy}})
+                                    </div>
+                                </div>
+                                <p>{{ activity.description | slice:0:100 }}{{ activity.description.length > 100 ? '...' : '' }}</p>
+                                <div class="flex w-full justify-between">
+                                    <p class="badge badge-success">{{ activity.updatedAt + 'Z' | timeAgo | async }}</p>
+                                    <p class="text-right font-semibold">{{ 'app.FROM' | translate }} :</p>
+                                </div>
+                                <div class="flex w-full justify-end">
+                                    <p class="text-right font-bold text-lg">{{activity.price}} LEK</p>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center bg-transparent bg-opacity-50 
+                                        opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                                <div
+                                    class="btn btn-neutral"
+                                >
+                                    View Details
+                                </div>
+                            </div>
+                        </a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+
+<app-filter-modal #filterModal
+    [hidden]="!paginatedActivities()"
+    (closeModal)="closeModal()"
+    (submitData)="onFilterChange($event)"
+
+/>

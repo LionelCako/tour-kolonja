@@ -1,0 +1,63 @@
+@import url('https://fonts.cdnfonts.com/css/roboto');
+@import url('https://fonts.cdnfonts.com/css/montserrat');
+@import url('https://fonts.cdnfonts.com/css/catchy-mager');
+@import url('https://fonts.cdnfonts.com/css/bebas-neue');
+@import url('https://fonts.cdnfonts.com/css/kumbh-sans');
+@import url('https://fonts.cdnfonts.com/css/oxygen');
+
+@import "tailwindcss";
+
+@plugin "daisyui" {
+    themes: all;
+    exclude: rootscrollgutter;
+}
+
+@theme {
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 1s ease-in forwards;
+}
+
+.font-family-montserrat{
+    font-family: 'Montserrat', sans-serif;;
+}
+
+.font-family-roboto{
+    font-family: 'Roboto', sans-serif;
+}
+
+.font-family-catchy-mager{
+    font-family: 'Catchy Mager', sans-serif;
+}
+
+.font-family-bebas-neue{
+    font-family: 'Bebas Neue', sans-serif;                                            
+}
+
+.font-family-kumbh-sans{
+    font-family: 'Kumbh Sans', sans-serif;
+}
+
+.font-family-oxygen {
+    font-family: 'Oxygen', sans-serif;
+}
+
+.skeleton {
+  animation: none !important;
+  background: none !important;
+}
+
+.text-green-theme {
+    color: #157d1e
+}

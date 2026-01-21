@@ -1,0 +1,129 @@
+<div class="flex gap-7 m-6">
+  <!-- FROM KOLONJA -->
+  <div class="w-full md:w-1/2 overflow-x-auto rounded-box border border-base-content/5 bg-base-100 mb-6">
+    <div class="w-full flex items-center justify-between px-4 pt-4">
+      <h3 class="text-2xl font-bold text-black text-center p-5 flex-1">{{ 'app.TRANSPORT_FROM_KOLONJA' | translate }}</h3>
+      @if(isAdmin()) {
+        <div class="flex gap-2">
+          <button (click)="editFromMode.set(!editFromMode())" class="btn btn-primary">
+            {{editFromMode() ? "Cancel" : "Edit"}}
+          </button>
+          @if(editFromMode()) {
+            <button (click)="saveFromSchedules()" class="btn btn-success">Save</button>
+          }
+        </div>
+      }
+    </div>
+
+    <table class="table table-md w-full">
+      <thead>
+        <tr class="bg-gray-300">
+          <th>{{ 'app.DEPARTURE' | translate }}</th>
+          <th>{{ 'app.ARRIVAL' | translate }}</th>
+          <th class="w-1/5">{{ 'app.DEPARTURE_TIME' | translate }}</th>
+          <th class="w-1/5">{{ 'app.ARRIVAL_TIME' | translate }}</th>
+          @if(editFromMode()) {
+            <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (route of editableFromSchedules(); track $index) {
+          <tr class="hover:bg-base-200 font-semibold">
+            @if(editFromMode()) {
+              <td><input [(ngModel)]="route.startLocation" class="input input-bordered w-full"></td>
+              <td><input [(ngModel)]="route.endLocation" class="input input-bordered w-full"></td>
+              <td class="w-1/5"><input
+                    type="time"
+                    [ngModel]="route.departureTime | date:'HH:mm'"
+                    (ngModelChange)="onTimeChange(route, 'departureTime', $event)"
+                    class="input input-bordered w-full"></td>
+              <td class="w-1/5"><input
+                    type="time"
+                    [ngModel]="route.arrivalTime | date:'HH:mm'"
+                    (ngModelChange)="onTimeChange(route, 'arrivalTime', $event)"
+                    class="input input-bordered w-full"></td>
+              <td>
+                <button class="btn btn-error btn-sm" (click)="deleteFromSchedule($index)">Delete</button>
+              </td>
+            }
+            @else {
+              <td>{{route.startLocation}}</td>
+              <td>{{route.endLocation}}</td>
+              <td class="w-1/5">{{route.departureTime | date:'HH:mm'}}</td>
+              <td class="w-1/5">{{route.arrivalTime | date:'HH:mm'}}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if(editFromMode()) {
+      <button class="btn btn-primary m-4" (click)="addFromSchedule()">Add Schedule</button>
+    }
+  </div>
+
+  <!-- TO KOLONJA -->
+  <div class="w-full md:w-1/2 overflow-x-auto rounded-box border border-base-content/5 bg-base-100 mb-6">
+    <div class="w-full flex items-center justify-between px-4 pt-4">
+      <h3 class="text-2xl font-bold text-black text-center p-5 flex-1">{{ 'app.TRANSPORT_TO_KOLONJA' | translate }}</h3>
+      @if(isAdmin()) {
+        <div class="flex gap-2">
+          <button (click)="editToMode.set(!editToMode())" class="btn btn-primary">
+            {{editToMode() ? "Cancel" : "Edit"}}
+          </button>
+          @if(editToMode()) {
+            <button (click)="saveToSchedules()" class="btn btn-success">Save</button>
+          }
+        </div>
+      }
+    </div>
+
+    <table class="table table-md w-full">
+      <thead>
+        <tr class="bg-gray-300">
+          <th>{{ 'app.DEPARTURE' | translate }}</th>
+          <th>{{ 'app.ARRIVAL' | translate }}</th>
+          <th class="w-1/5">{{ 'app.DEPARTURE_TIME' | translate }}</th>
+          <th class="w-1/5">{{ 'app.ARRIVAL_TIME' | translate }}</th>
+          @if(editToMode()){
+             <th>Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (route of editableToSchedules(); track $index) {
+          <tr class="hover:bg-base-200 font-semibold">
+            @if(editToMode()) {
+              <td><input [(ngModel)]="route.startLocation" class="input input-bordered w-full"></td>
+              <td><input [(ngModel)]="route.endLocation" class="input input-bordered w-full"></td>
+              <td class="w-1/5"><input
+                    type="time"
+                    [ngModel]="route.departureTime | date:'HH:mm'"
+                    (ngModelChange)="onTimeChange(route, 'departureTime', $event)"
+                    class="input input-bordered w-full"></td>
+              <td class="w-1/5"><input
+                    type="time"
+                    [ngModel]="route.arrivalTime | date:'HH:mm'"
+                    (ngModelChange)="onTimeChange(route, 'arrivalTime', $event)"
+                    class="input input-bordered w-full"></td>
+              <td>
+                <button class="btn btn-error btn-sm" (click)="deleteToSchedule($index)">Delete</button>
+              </td>
+            }
+            @else {
+              <td>{{route.startLocation}}</td>
+              <td>{{route.endLocation}}</td>
+              <td class="w-1/5">{{route.departureTime | date:'HH:mm'}}</td>
+              <td class="w-1/5">{{route.arrivalTime | date:'HH:mm'}}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if(editToMode()) {
+      <button class="btn btn-primary m-4" (click)="addToSchedule()">Add Schedule</button>
+    }
+  </div>
+</div>

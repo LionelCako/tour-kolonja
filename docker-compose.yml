@@ -1,0 +1,42 @@
+services:
+  
+  contentmaindb:
+    image: postgres
+
+  transportationmaindb:
+    image: postgres
+
+  sqldb:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+   
+  content.api:
+    container_name: content_api
+    image: ${DOCKER_REGISTRY-}contentapi
+    build:
+      context: .
+      dockerfile: Services/Content/Content.API/Dockerfile
+
+  transportation.api:
+    container_name: transportation_api
+    image: ${DOCKER_REGISTRY-}transportationapi
+    build:
+      context: .
+      dockerfile: Services/Transportation/Transportation.API/Dockerfile
+
+
+  authentication.api:
+    container_name: authentication_api
+    image: ${DOCKER_REGISTRY-}authenticationapi
+    build:
+      context: .
+      dockerfile: Services/Authentication/Authentication.API/Dockerfile
+
+  activity.api:
+    container_name: activity_api
+    image: ${DOCKER_REGISTRY-}activityapi
+    build:
+      context: .
+      dockerfile: Services/Activity/Activity.API/Dockerfile
+
+  libretranslate:
+    image: libretranslate/libretranslate:latest

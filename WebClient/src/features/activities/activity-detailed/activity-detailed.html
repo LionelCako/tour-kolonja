@@ -1,0 +1,76 @@
+@if(activity(); as activityData){
+    <div class="pt-[1px]">
+        <div class="flex m-3 pb-[2px] font-family-montserrat">
+            <div class="card bg-base-100 flex flex-col justify-between h-[80vh] w-1/4">
+                <img [src]="activityData.activityPhotoUrl || 'public/hero-main-page.jpg'" alt=""
+                    class="rounded-3xl m-3 object-cover h-[25vh]">
+                <div class="card-body">
+                    <div class="flex flex-col items-center">
+                        <div class="flex text-2xl text-green-theme font-bold text-center">
+                            {{activityData.title}}
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <ul class="menu rounded-box w-full text-xl">
+                        <li class="m-1"><a routerLink="activity" routerLinkActive="text-primary">Schedule Activity</a></li>
+                        <li class="m-1"><a routerLink="details" routerLinkActive="text-primary">Details</a></li>
+                        <li class="m-1"><a routerLink="reviews" routerLinkActive="text-primary">Reviews</a></li>
+                    </ul>
+                    <div class="card-actions flex justify-between gap-2 px-2 mt-2">
+                        <button class="btn btn-info flex-1">Go Back</button>
+                        <button class="btn btn-primary flex-1">Review</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card bg-base-100 w-3/4 p-6 ml-3 h-[80vh]">
+                @if(!activityService.editMode()){
+                    @if(page() === "Activity"){
+                    <div class="flex justify-between">
+                        <h3 class="card-title text-3xl font-semibold mx-3">Schedule Activity</h3>
+                        @if(isAdmin())
+                        {
+                            <button 
+                                (click)="activityService.editMode.set(!activityService.editMode())"
+                                class="btn btn-outline btn-primary">
+                                {{activityService.editMode() ? 'Cancel' : 'Edit'}}
+                            </button>
+                        }
+                    </div>
+                        
+                    <div class="divider divider-success mx-10 animate-slide-in-left"></div>
+                    }
+                    @else if(page() === "Details"){
+                    <div class="flex justify-between">
+                        <h3 class="card-title text-3xl font-semibold mx-3">Details</h3>
+                        @if(isAdmin())
+                        {
+                            <button 
+                                (click)="activityService.editMode.set(!activityService.editMode())"
+                                class="btn btn-outline btn-primary">
+                                {{activityService.editMode() ? 'Cancel' : 'Edit'}}
+                            </button>
+                        }
+                    </div>
+                    }
+                    @else if(page() === "Reviews"){
+                        <h3 class="card-title text-3xl font-semibold mx-3">Reviews</h3>
+                        <div class="divider divider-success mx-10 animate-slide-in-left"></div>
+                    }
+                    <div class="overflow-y-auto">
+                        <router-outlet/>
+                    </div>
+                }
+                @else {
+                    <div class="overflow-y-auto">
+                        <app-activity-form />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+@else {
+    <div>Activity not Found...</div>
+}

@@ -1,0 +1,477 @@
+@if(isEditMode() && isAdmin()){
+    <div class="w-[70%]">
+        <div [style.box-shadow]="'10px 30px 200px black'" class="ml-[3%] w-[94%] p-10 bg-white"
+            [style.background-color]="contentForm.value.backgroundColor">
+            <div class="hero bg-base-200 h-[67vh]"
+                    [style.background-image]="previewUrl()
+                        ? 'url(' + previewUrl() + ')' 
+                        : (contentForm.value.heroImageUrl 
+                            ? 'url(' + contentForm.value.heroImageUrl + ')' 
+                            : 'none')"
+                    style="background-size: cover;">
+            
+                <div class="hero-content text-center items-start h-full p-16 pt-10 font-family-kumbh-sans">
+                    <div [style.color]="contentForm.value.heroTextColor || 'white'"
+                            class="flex flex-col items-center justify-items-start">
+                        <h4 class="py-4 text-2xl font-bold uppercase">{{contentForm.value.heroHeader}}</h4>
+                        <h1 class="py-2 text-6xl font-semibold">{{contentForm.value.heroContent}}</h1>
+                        <p class="text-lg italic font-semibold py-3">
+                            @if (contentForm.value.quote ?? '' !== '') {
+                                “{{ contentForm.value.quote }}”
+                                @if (contentForm.value.quoteAuthor ?? '' !== '') {
+                                    <span class="text-sm italic"> - {{ contentForm.value.quoteAuthor }}</span>
+                                }
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @for (parent of orderedParents; track $index) {
+            <div [style.box-shadow]="(parent.parentTemplate !== 'Body Hero') ? parent.parentBackground : 'none'"
+                [style.color]="parent.parentThemeColor"
+                [class]="'font-family-' + (parent.parentFontFamily ? parent.parentFontFamily : 'roboto' )"
+                class="w-full pt-3 flex flex-col">
+                @if (parent.parentTemplate !== "Skeleton" && parent.parentTemplate !== "Body Hero")
+                {
+                <h4 class="font-semibold text-lg w-full text-center mb-3">
+                    {{parent.parentHeader}}
+                </h4>
+                }
+                @if (parent.parentTemplate === 'Carousel'){
+                <div class="carousel carousel-horizontal rounded-box"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    appDragScroll>
+                    
+                    @for (child of getOrderedChildren(parent); track $index) {
+                        <div class="carousel-item h-full snap-center">
+                            <img class="h-66 pointer-events-none select-none" [src]="getImageUrl(child.childImage)" />
+                        </div>
+                    }
+                </div>
+                }
+                @else if (parent.parentTemplate === 'Accordion') {
+                <div class="min-w-full">
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground">
+                        <input type="checkbox" name="accordion-{{ $index }}" />
+                        <div class="collapse-title font-semibold text-md uppercase flex">
+                            <div class="w-[15%]">{{ child.childSpecifier }}</div>
+                            <div class="w-[75%] flex items-center">
+                                <span class="inline-block w-3 h-3 rounded-full"
+                                    [style.background-color]="child.childBackgroundColor">
+                                </span>
+                                <p class="px-6">{{ child.childHeader }}</p>
+                            </div>
+                        </div>
+                        <div class="collapse-content text-sm ml-[16%] mb-5 w-[75%]"
+                            [style.border-left]="'2px dashed ' + child.childColor">
+                        {{ child.childText }}
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                @else if (parent.parentTemplate === 'Card Container') {
+                <div class="container flex flex-wrap"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <div class="card p-3 bg-base-100 w-[30.1%] shadow-sm mx-[1.5%] my-6"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="child.childBackgroundColor"
+                    >
+                        @if(child.childImage){
+                            <figure class="px-4 pt-4">
+                                <img [src]="getImageUrl(child.childImage)" class="rounded-xl" />
+                            </figure>
+                        }
+                        <div class="card-body items-center text-center">
+                            <h2 class="card-title">{{child.childHeader}}</h2>
+                            <p>{{child.childText}}<p>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                @else if(parent.parentTemplate === "Body Hero"){
+                <div class="hero bg-base-200"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                    <div class="hero-content flex-col lg:flex-row"
+                        [style.flex-direction]="parent.parentSpecifier === 'reverse' ? 'row-reverse' : 'row'">
+                        <img
+                            [src]="getImageUrl(parent.parentImage)"
+                            [style.box-shadow]="parent.parentShadowBox"
+                            class="max-w-sm rounded-lg"
+                        />
+                        <div class="px-6 w-2/3">
+                            <h1 class="text-3xl font-bold">{{parent.parentHeader}}</h1>
+                            <h4 class="py-2 text-xl font-semibold">
+                                {{parent.parentSubheader}}
+                            </h4>
+                            <p class="py-6 text sm">{{parent.parentDescriptionText}}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+                @else if(parent.parentTemplate === "Skeleton"){
+                <div class="flex items-center justify-center my-6 pb-6">
+                    <div class="flex w-3/5 flex-col gap-4 p-6"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                        <div class="flex items-center gap-4 min-h-fit pb-3 border-b-2 border-b-gray-300 border-solid">
+                            <div class="skeleton h-16 w-16 shrink-0 rounded-full animate-none">
+                                <img
+                                    [src]="getImageUrl(parent.parentImage)"
+                                    class="w-full h-full rounded-full"
+                                />
+                            </div>
+                            <div class="flex flex-col gap-1 w-full">
+                                <div class="skeleton w-1/2 font-bold text-lg">
+                                    <h2>{{parent.parentHeader}}</h2>
+                                </div>
+                                <div class="skeleton w-3/4 font-semibold text-md">
+                                    <h4>{{parent.parentSubheader}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skeleton min-h-fit w-full text-sm">
+                            <p>   {{parent.parentDescriptionText}}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+                @else if (parent.parentTemplate === "Text List") 
+                {
+                <ul class="list bg-base-100 rounded-box shadow-md"
+                    [style.box-shadow]="parent.parentShadowBox"
+                    [style.border]="parent.parentBorder"
+                    [style.background-color]="parent.parentBackground"
+                >
+                
+                    <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">{{parent.parentSubheader}}</li>
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <li class="list-row">
+                        <div>
+                            <img class="size-10 rounded-box" [src]="getImageUrl(child.childImage)"/>
+                        </div>
+                        <div>
+                            <div class="text md font-semibold">{{child.childHeader}}</div>
+                            <div class="text-md uppercase font-semibold opacity-60">{{child.childSubheader}}</div>
+                        </div>
+                        <p class="list-col-wrap text-sm">
+                            {{child.childText}}
+                        </p>
+                    </li>
+                    }
+                </ul>
+                }
+            </div>
+            }
+            
+        </div>
+        <app-footer></app-footer>
+    </div>
+    <div class="fixed text-lg top-0 right-0 w-[30%] h-[100vh] bg-white z-40 flex justify-center items-center">
+        <div class="pt-30 h-full w-[90%] py-6">
+            <div class="h-full w-full overflow-y-scroll pt-4">
+                <form [formGroup]="contentForm" class="flex flex-col gap-4 w-full" (ngSubmit)="storeContent()">
+                    <button type="button" class="btn btn-primary" (click)="isEditMode.set(false)">
+                        Exit Edit Mode
+                    </button>
+                    <app-text-input label="Referenca" formControlName="hRef" />
+                    <app-text-input label="Background Color" formControlName="backgroundColor" />
+                    <label class="floating-label text-left w-full">
+                        <span>Hero Image Url</span>
+                        <input 
+                            type="file"
+                            accept="image/*"
+                            class="file-input w-full"
+                            (change)="onFileSelected($event)"
+                        />
+
+                        @if (previewUrl()) {
+                            <div class="mt-2 w-full flex justify-center items-center">
+                            <img [src]="previewUrl()" alt="Preview" class="max-h-40 rounded-lg border" />
+                            </div>
+                        }
+                    </label>
+                    <app-text-input label="Hero Header" formControlName="heroHeader" />
+                    <app-text-input label="Hero Content" formControlName="heroContent" />
+                    <app-text-input label="Quote" formControlName="quote" />
+                    <app-text-input label="Quote Author" formControlName="quoteAuthor" />
+                    <app-text-input 
+                        label="Hero Text Color" 
+                        formControlName="heroTextColor" 
+                        type="color">
+                    </app-text-input>
+                    <div formArrayName="contentChildParent">
+                        <div class="flex flex-col gap-4 w-full border-t-2 border-b-2 py-3 border-solid border-gray-400" *ngFor="let parentCtrl of contentChildParent.controls; let p = index" [formGroupName]="p">
+                            <div class="flex justify-between w-full m-auto">
+                                <h3>Parent {{ p + 1 }}</h3>
+                                <button 
+                                    type="button" 
+                                    class="btn btn-error mt-2" 
+                                    (click)="removeParent(p)">
+                                    ✕
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <p class="font-semibold mb-2">Choose Template:</p>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div *ngFor="let template of templateOptions" 
+                                        class="cursor-pointer border-solid border-2 border-gray-400 rounded-lg hover:shadow-lg transition-all h-38"
+                                        [class.border-primary]="parentCtrl.get('parentTemplate')?.value === template.name"
+                                        (click)="parentCtrl.get('parentTemplate')?.setValue(template.name)">
+                                        <img [src]="template.preview" alt="{{template.name}}" class="w-full h-28 object-cover rounded-md" />
+                                        <p class="text-sm text-center font-semibold p-2">{{ template.name }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <app-image-input label="Parent Image" formControlName="parentImage" />
+                            <app-text-input label="Parent Header" formControlName="parentHeader" />
+                            <app-text-input label="Parent Subheader" formControlName="parentSubheader" />
+                            <app-text-input label="Description" formControlName="parentDescriptionText" type="textarea"/>
+                            <app-text-input label="Specifier" formControlName="parentSpecifier" />
+                            <app-text-input label="Background" formControlName="parentBackground" type="color" />
+                            <app-text-input label="Theme Color" formControlName="parentThemeColor" type="color" />
+                            <app-text-input label="Border" formControlName="parentBorder" />
+                            <app-text-input label="Shadow Box" formControlName="parentShadowBox" />
+                            <app-text-input label="Font Family" formControlName="parentFontFamily" />
+                            <app-text-input label="Order" formControlName="parentOrder" type="number" />
+                            <ng-container *ngIf="parentCtrl.get('parentTemplate')?.value !== 'Body Hero' 
+                                                && parentCtrl.get('parentTemplate')?.value !== 'Skeleton'">
+
+                                <div formArrayName="contentChild">
+                                    <div class="flex flex-col gap-4 w-full border-t-2 border-b-2 py-3 border-solid border-blue-400" 
+                                        *ngFor="let childCtrl of getChildren(p).controls; let c = index" 
+                                        [formGroupName]="c">
+
+                                    <!-- Child fields -->
+                                    <div class="flex justify-between w-full m-auto">
+                                        <h3>Child {{ c + 1 }}</h3>
+                                        <button 
+                                        type="button" 
+                                        class="btn btn-error mt-2" 
+                                        (click)="removeChild(p, c)">
+                                        ✕
+                                        </button>
+                                    </div>
+                                    <app-image-input label="Child Image" formControlName="childImage" />
+                                    <app-text-input label="Specifier" formControlName="childSpecifier" />
+                                    <app-text-input label="Child Header" formControlName="childHeader" />
+                                    <app-text-input label="Child Subheader" formControlName="childSubheader" />
+                                    <app-text-input label="Child Text" formControlName="childText" type="textarea" />
+                                    <app-text-input label="Background Color" formControlName="childBackgroundColor" type="color" />
+                                    <app-text-input label="Text Color" formControlName="childColor" type="color" />
+                                    <app-text-input label="Order" formControlName="childOrder" type="number" />
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-success" type="button" (click)="addChild(p)">Add Child</button>
+                            </ng-container>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" type="button" (click)="addParent()">Add Parent</button>
+                    <input type="submit" class="btn btn-success" value="Save"/>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+@else {
+    @if((content$ | async)?.content; as content){
+        <div class="w-full" [style.background-color]="contentForm.value.backgroundColor">
+            <div class="hero bg-base-200 h-[83vh]"
+                style="background-image: url('{{content.heroImageUrl}}');background-size: cover;">
+            
+                <div class="hero-content text-center items-start h-full p-16 pt-10 font-family-kumbh-sans"
+                    [style.color]="contentForm.value.heroTextColor || 'white'">
+                    <div class="flex flex-col items-center justify-items-start">
+                        <h4 class="py-4 text-3xl font-bold uppercase">{{content.heroHeader}}</h4>
+                        <h1 class="py-2 text-7xl font-semibold">{{content.heroText}}</h1>
+                        <p class="text-xl italic font-semibold py-3">
+                            @if(content.quote ?? '' !== ''){
+                                “{{content.quote}}”
+                                @if(content.quoteAuthor ?? '' !== ''){
+                                    <span clas="text-sm italic"> - {{content.quoteAuthor}}</span>
+                                }
+                            }
+                        </p>
+                    </div>
+                </div>
+            </div>
+            @if(isAdmin()){
+                <div class="absolute w-full my-3 ml-3">
+                    <button (click)="isEditMode.set(true)" class="btn btn-primary">
+                        Edit
+                    </button>
+                </div>
+            }
+            @for (parent of orderedParents; track $index) {
+            <div [style.box-shadow]="(parent.parentTemplate !== 'Body Hero') ? parent.parentBackground : 'none'"
+                [style.color]="parent.parentThemeColor"
+                [class]="'font-family-' + (parent.parentFontFamily ? parent.parentFontFamily : 'roboto' )"
+                class="w-full pt-10 flex flex-col">
+                @if (parent.parentTemplate !== "Skeleton" && parent.parentTemplate !== "Body Hero")
+                {
+                <h4 class="font-semibold text-3xl w-full text-center mb-3">
+                    {{parent.parentHeader}}
+                </h4>
+                }
+                @if (parent.parentTemplate === 'Carousel'){
+                <div class="carousel carousel-horizontal rounded-box"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    appDragScroll>
+                    
+                    @for (child of getOrderedChildren(parent); track $index) {
+                        <div class="carousel-item h-full snap-center">
+                            <img class="h-83 pointer-events-none select-none" [src]="getImageUrl(child.childImage)" />
+                        </div>
+                    }
+                </div>
+                }
+                @else if (parent.parentTemplate === 'Accordion') {
+                <div class="min-w-full">
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                        <input type="checkbox" name="accordion-{{ $index }}" />
+                        <div class="collapse-title font-semibold text-md uppercase flex">
+                            <div class="w-[15%]">{{ child.childSpecifier }}</div>
+                            <div class="w-[75%] flex items-center">
+                                <span class="inline-block w-3 h-3 rounded-full"
+                                    [style.background-color]="child.childBackgroundColor">
+                                </span>
+                                <p class="px-6">{{ child.childHeader }}</p>
+                            </div>
+                        </div>
+                        <div class="collapse-content text-sm ml-[16%] mb-5 w-[75%]"
+                            [style.border-left]="'2px dashed ' + child.childColor">
+                        {{ child.childText }}
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                @else if (parent.parentTemplate === 'Card Container') {
+                <div class="container flex flex-wrap">
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <div class="card p-3 bg-base-100 w-[30.1%] shadow-sm mx-[1.5%] my-6"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                        @if(child.childImage){
+                            <figure class="px-4 pt-4">
+                                <img [src]="getImageUrl(child.childImage)" class="rounded-xl" />
+                            </figure>
+                        }
+                        <div class="card-body items-center text-center">
+                            <h2 class="card-title">{{child.childHeader}}</h2>
+                            <p class="text-lg">{{child.childText}}<p>
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                @else if(parent.parentTemplate === "Body Hero"){
+                <div class="hero bg-base-200"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                    <div class="hero-content flex-col lg:flex-row"
+                        [style.flex-direction]="parent.parentSpecifier === 'reverse' ? 'row-reverse' : 'row'">
+                        <img
+                            [src]="getImageUrl(parent.parentImage)"
+                            [style.box-shadow]="parent.parentShadowBox"
+                            class="max-w-sm rounded-lg"
+                        />
+                        <div class="px-6">
+                            <h1 class="text-3xl font-bold">{{parent.parentHeader}}</h1>
+                            <h4 class="py-2 text-xl font-semibold">
+                                {{parent.parentSubheader}}
+                            </h4>
+                            <p class="py-6 text sm">{{parent.parentDescriptionText}}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+                @else if(parent.parentTemplate === "Skeleton"){
+                <div class="flex items-center justify-center my-6 pb-9">
+                    <div class="flex w-3/5 flex-col gap-4 p-6"
+                        [style.box-shadow]="parent.parentShadowBox"
+                        [style.border]="parent.parentBorder"
+                        [style.background-color]="parent.parentBackground"
+                    >
+                        <div class="flex items-center gap-4 min-h-fit pb-3 border-b-2 border-b-gray-300 border-solid">
+                            <div class="skeleton h-16 w-16 shrink-0 rounded-full animate-none">
+                                <img
+                                    [src]="getImageUrl(parent.parentImage)"
+                                    class="w-full h-full rounded-full"
+                                />
+                            </div>
+                            <div class="flex flex-col gap-1 w-full">
+                                <div class="skeleton w-1/2 font-bold text-lg">
+                                    <h2>{{parent.parentHeader}}</h2>
+                                </div>
+                                <div class="skeleton w-3/4 font-semibold text-md">
+                                    <h4>{{parent.parentSubheader}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skeleton min-h-fit w-full text-md">
+                            <p>   {{parent.parentDescriptionText}}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+                @else if (parent.parentTemplate === "Text List") 
+                {
+                <ul class="list bg-base-100 rounded-box shadow-md"
+                    [style.box-shadow]="parent.parentShadowBox"
+                    [style.border]="parent.parentBorder"
+                    [style.background-color]="parent.parentBackground"
+                >
+                    <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">{{parent.parentSubheader}}</li>
+                    @for (child of getOrderedChildren(parent); track $index) {
+                    <li class="list-row">
+                        <div>
+                            <img class="size-10 rounded-box" [src]="getImageUrl(child.childImage)"/>
+                        </div>
+                        <div>
+                            <div class="text md font-semibold">{{child.childHeader}}</div>
+                            <div class="text-md uppercase font-semibold opacity-60">{{child.childSubheader}}</div>
+                        </div>
+                        <p class="list-col-wrap text-sm">
+                            {{child.childText}}
+                        </p>
+                    </li>
+                    }
+                </ul>
+                }
+            </div>
+            }
+            <app-footer class="mt-9"></app-footer>
+        </div>
+    }
+    @else {
+        <div></div>
+    }
+
+}

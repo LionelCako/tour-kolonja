@@ -1,0 +1,13 @@
+﻿global using Activity.Domain.Enums;
+global using Activity.Application.Dtos;
+global using BuildingBlocks.CQRS;
+global using FluentValidation;
+global using Activity.Domain.ValueObjects;
+global using Activity.Application.Data;
+global using Activity.Application.Exceptions;
+global using Microsoft.Extensions.Logging;
+global using MediatR;
+global using Mapster;
+global using Microsoft.EntityFrameworkCore;
+global using BuildingBlocks.Pagination;
+global using Activity.Application.Extensions;

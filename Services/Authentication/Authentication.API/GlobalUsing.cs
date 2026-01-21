@@ -1,0 +1,1 @@
+﻿global using Authentication.API.Entities;
